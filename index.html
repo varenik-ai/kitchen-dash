@@ -303,10 +303,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     x.onreadystatechange = function () {
       if (x.readyState !== 4) { return; }
       if (x.status === 200) {
-        try { ok(JSON.parse(x.responseText)); } catch (e) { fail(); }
-      } else { fail(); }
+        try { ok(JSON.parse(x.responseText)); } catch (e) { fail('JSON'); }
+      } else { fail('HTTP ' + x.status); }
     };
-    x.ontimeout = fail;
+    x.ontimeout = function () { fail('таймаут'); };
     x.send();
   }
 
@@ -388,20 +388,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     setText($('wUpd'), 'обновлено ' + p2(t.getHours()) + ':' + p2(t.getMinutes()));
     setFx(kind);
   }
-  var DATA = null;
+  var DATA = null, DATAERR = '', VER = 'v3';
   function loadData(cb) {
-    getJSON('data.json?t=' + new Date().getTime(), function (j) { DATA = j; cb(); }, function () { DATA = null; cb(); });
+    getJSON('data.json?t=' + new Date().getTime(), function (j) { DATA = j; cb(); }, function (e) { DATA = null; DATAERR = e || '?'; cb(); });
   }
   function loadWeather() {
     var done = false;
     function direct() {
       getJSON('https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMoscow&forecast_days=7',
-        function (j) { try { renderWeather(j); } catch (e) { setText($('wText'), 'нет данных'); } },
-        function () { if ($('wTemp').textContent === '--') { setText($('wText'), 'нет данных'); } });
+        function (j) { try { renderWeather(j); } catch (e) { setText($('wText'), 'нет данных (' + VER + '; разбор: ' + (e && e.message ? e.message : e) + ')'); } },
+        function (e2) { if ($('wTemp').textContent === '--') { setText($('wText'), 'нет данных (' + VER + '; data.json: ' + (DATAERR || 'нет') + '; прямой: ' + (e2 || '?') + ')'); } });
     }
     loadData(function () {
       loadRates();
-      if (DATA && DATA.weather && DATA.weather.current) { try { renderWeather(DATA.weather); return; } catch (e) {} }
+      if (DATA && DATA.weather && DATA.weather.current) { try { renderWeather(DATA.weather); return; } catch (e) { DATAERR = 'разбор: ' + (e && e.message ? e.message : e); } }
       direct();
     });
   }
@@ -435,9 +435,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
   }
   function loadRates() {
     if (DATA && DATA.rates && DATA.rates.eur && DATA.rates.eur.length > 5) {
-      $('rRow').style.display = ''; $('rNone').style.display = 'none';
-      showRates(DATA.rates);
-      return;
+      try {
+        $('rRow').style.display = ''; $('rNone').style.display = 'none';
+        showRates(DATA.rates);
+        return;
+      } catch (e) { $('rRow').style.display = 'none'; $('rNone').style.display = 'block'; setText($('rNone'), 'ошибка курсов (' + VER + '): ' + (e && e.message ? e.message : e)); return; }
     }
     loadRatesDirect();
   }
