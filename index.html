@@ -44,12 +44,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 @keyframes drift{from{transform:translate3d(-180px,0,0)}to{transform:translate3d(700px,0,0)}}
 @-webkit-keyframes blink{0%,100%{background:#14110E}50%{background:#2A1512}}
 @keyframes blink{0%,100%{background:#14110E}50%{background:#2A1512}}
+.ov{display:none;position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;cursor:pointer;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;text-align:center;-webkit-animation:ovpulse .8s ease-in-out infinite alternate;animation:ovpulse .8s ease-in-out infinite alternate}
+.ov.on{display:-webkit-flex;display:flex}
+.glow{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:90;pointer-events:none;border:14px solid #F0877F;-webkit-animation:glowp .8s ease-in-out infinite alternate;animation:glowp .8s ease-in-out infinite alternate}
+.glow.on{display:block}
+@-webkit-keyframes ovpulse{from{background:#3A1411}to{background:#6B221B}}
+@keyframes ovpulse{from{background:#3A1411}to{background:#6B221B}}
+@-webkit-keyframes glowp{from{opacity:.15}to{opacity:1}}
+@keyframes glowp{from{opacity:.15}to{opacity:1}}
 .alarm{border-color:#F0877F;-webkit-animation:blink 1s step-end infinite;animation:blink 1s step-end infinite}
 #rot{display:none;position:absolute;left:0;top:0;right:0;bottom:0;z-index:99;background:#0A0908;color:#D4AF37;font-size:28px;font-weight:700;text-align:center}
 @media (orientation:portrait){#rot{display:-webkit-flex;display:flex}}
 </style>
 </head>
 <body ontouchstart="">
+<div id="tGlow" class="glow"></div>
 <div id="rot" class="fx ac jc">Поверните планшет горизонтально</div>
 
 <div id="app" class="fx col">
@@ -76,6 +85,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
   <!-- РЯД 2 -->
   <div class="row fx" style="-webkit-flex:34 1 0px;flex:34 1 0px;margin-top:12px">
     <div id="timerTile" class="t fx col" style="-webkit-flex:600 1 0px;flex:600 1 0px;padding:16px 20px;min-width:0">
+      <div id="tAlarm" class="ov">
+        <div style="font-size:44px;font-weight:800;letter-spacing:.06em;color:#F5EFE0">ВРЕМЯ ВЫШЛО</div>
+        <div style="margin-top:22px;width:260px;height:110px;line-height:110px;border-radius:55px;background:#D4AF37;color:#1A1305;font-size:56px;font-weight:800;letter-spacing:.08em">ОК</div>
+        <div style="margin-top:20px;font-size:18px;font-weight:600;color:#F0C9C4">коснитесь в любом месте</div>
+      </div>
       <div class="fx ac"><span class="lbl">ТАЙМЕР</span><span id="tDone" style="display:none;margin-left:auto;color:#F0877F;font-weight:700;letter-spacing:.08em;font-size:14px">ВРЕМЯ ВЫШЛО</span></div>
       <div class="fx ac f1" style="margin-top:6px">
         <div style="position:relative;width:236px;height:236px;-webkit-flex:none;flex:none">
@@ -281,6 +295,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
   }
   function setTimer(sec) { tSet = sec; tRem = sec * 1000; tEnd = 0; tDone = false; tBeeps = 0; }
   $('tReset').onclick = function () { setTimer(0); };
+  $('tAlarm').onclick = function () { setTimer(0); };
   $('tStart').onclick = function () {
     var now = new Date().getTime();
     if (tEnd) { tRem = Math.max(0, tEnd - now); tEnd = 0; return; }
@@ -290,7 +305,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
   function renderTimer(now) {
     var rem = tEnd ? Math.max(0, tEnd - now) : tRem, sec, prog, ring = $('ring'), tile = $('timerTile');
     if (tEnd && now >= tEnd) { tEnd = 0; tRem = 0; rem = 0; tDone = true; tBeeps = 0; tBeepAt = 0; }
-    if (tDone && tBeeps < 12 && now >= tBeepAt) { beep(); tBeeps++; tBeepAt = now + 1000; }
+    if (tDone && tBeeps < 30 && now >= tBeepAt) { beep(); tBeeps++; tBeepAt = now + 1000; }
     sec = Math.ceil(rem / 1000);
     prog = tSet > 0 ? Math.min(1, Math.max(0, rem / (tSet * 1000))) : 0;
     setText($('tTime'), p2(Math.floor(sec / 60)) + ':' + p2(sec % 60));
@@ -298,6 +313,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     ring.setAttribute('stroke', tDone ? '#F0877F' : '#D4AF37');
     $('tTime').style.color = tDone ? '#F0877F' : '#F5EFE0';
     $('tDone').style.display = tDone ? 'block' : 'none';
+    if (tDone) { if ($('tAlarm').className.indexOf(' on') < 0) { $('tAlarm').className = 'ov on'; $('tGlow').className = 'glow on'; } }
+    else if ($('tAlarm').className.indexOf(' on') >= 0) { $('tAlarm').className = 'ov'; $('tGlow').className = 'glow'; }
     setText($('tStart'), tEnd ? 'ПАУЗА' : 'СТАРТ');
     if (tDone) { if (tile.className.indexOf('alarm') < 0) { tile.className += ' alarm'; } }
     else { tile.className = tile.className.replace(' alarm', ''); }
@@ -420,7 +437,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     setText($('wUpd'), 'обновлено ' + p2(t.getHours()) + ':' + p2(t.getMinutes()));
     setFx(kind);
   }
-  var DATA = null, DATAERR = '', VER = 'v5';
+  var DATA = null, DATAERR = '', VER = 'v7';
   function loadData(cb) {
     getJSON('data.json?t=' + new Date().getTime(), function (j) { DATA = j; cb(); }, function (e) { DATA = null; DATAERR = e || '?'; cb(); });
   }
