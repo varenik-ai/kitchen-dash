@@ -66,7 +66,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
       <div class="z fx jb ac"><span class="lbl">ПОГОДА · МОСКВА</span><span id="wUpd" class="muted" style="font-size:14px;font-weight:500"></span></div>
       <div class="z fx ac">
         <div id="wIcon" style="width:52px;height:52px;-webkit-flex:none;flex:none"></div>
-        <div id="wTemp" class="big" style="font-size:58px;margin-left:14px">--</div>
+        <div id="wTemp" class="big" style="font-size:58px;margin-left:14px;-webkit-flex:none;flex:none;white-space:nowrap">--</div>
         <div id="wText" style="font-size:20px;font-weight:500;color:#D9CDB0;line-height:1.4;margin-left:14px">загрузка…</div>
       </div>
       <div id="wDays" class="z fx"></div>
@@ -83,18 +83,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
             <circle cx="118" cy="118" r="102" stroke="rgba(212,175,55,.18)" stroke-width="8"></circle>
             <circle id="ring" cx="118" cy="118" r="102" stroke="#D4AF37" stroke-width="8" stroke-linecap="round" stroke-dasharray="641" stroke-dashoffset="0" transform="rotate(-90 118 118)"></circle>
           </svg>
-          <div id="tTime" class="big fx ac jc" style="position:absolute;left:0;top:0;width:236px;height:236px;font-size:54px">10:00</div>
+          <div id="tTime" class="big fx ac jc" style="position:absolute;left:0;top:0;width:236px;height:236px;font-size:56px">00:00</div>
         </div>
         <div class="f1 fx col jb" style="height:236px;margin-left:22px">
-          <div class="fx ac">
-            <button id="mDown" class="b" style="width:56px;height:56px;font-size:28px">−</button>
-            <span class="f1 muted" style="text-align:center;font-size:15px;font-weight:600;letter-spacing:.12em">МИНУТЫ</span>
-            <button id="mUp" class="b" style="width:56px;height:56px;font-size:28px">+</button>
-          </div>
           <div id="presets"></div>
           <div class="fx">
-            <button id="tStart" class="b gold f1" style="height:62px;font-size:20px">СТАРТ</button>
-            <button id="tReset" class="b" style="width:62px;height:62px;margin-left:8px" aria-label="Сброс"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+            <button id="tStart" class="b gold f1" style="height:88px;font-size:26px">СТАРТ</button>
+            <button id="tReset" class="b" style="width:88px;height:88px;margin-left:10px" aria-label="Сброс"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </div>
@@ -106,6 +101,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
         <span class="f1 muted">Пн</span><span class="f1 muted">Вт</span><span class="f1 muted">Ср</span><span class="f1 muted">Чт</span><span class="f1 muted">Пт</span><span class="f1" style="color:#E3A27C">Сб</span><span class="f1" style="color:#E3A27C">Вс</span>
       </div>
       <div id="cal" class="fx wrap"></div>
+      <div id="calHol" style="margin-top:auto;padding-top:6px;font-size:15px;font-weight:500;line-height:1.3;color:#D9CDB0"></div>
     </div>
   </div>
 
@@ -187,72 +183,108 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
   }
 
   /* ---------- часы и календарь ---------- */
+  /* государственные праздники РФ (ст. 112 ТК РФ) + разовые выходные дни */
+  var HOL = { '1-1': 'Новогодние каникулы', '1-2': 'Новогодние каникулы', '1-3': 'Новогодние каникулы', '1-4': 'Новогодние каникулы', '1-5': 'Новогодние каникулы', '1-6': 'Новогодние каникулы', '1-7': 'Рождество Христово', '1-8': 'Новогодние каникулы',
+    '2-23': 'День защитника Отечества', '3-8': 'Международный женский день', '5-1': 'Праздник Весны и Труда', '5-9': 'День Победы', '6-12': 'День России', '11-4': 'День народного единства' };
+  var HOL_EXTRA = { '2026-12-31': 'Выходной день' };
+  function holName(y, m, day) { return HOL_EXTRA[y + '-' + (m + 1) + '-' + day] || HOL[(m + 1) + '-' + day] || ''; }
+  function monthHolidays(y, m) {
+    var dim = new Date(y, m + 1, 0).getDate(), day, nm, names = [], days = {}, out = [], k, arr, j, parts, st;
+    for (day = 1; day <= dim; day++) {
+      nm = holName(y, m, day);
+      if (nm) { if (!days[nm]) { days[nm] = []; names.push(nm); } days[nm].push(day); }
+    }
+    for (k = 0; k < names.length; k++) {
+      arr = days[names[k]]; parts = []; j = 0;
+      while (j < arr.length) {
+        st = j;
+        while (j + 1 < arr.length && arr[j + 1] === arr[j] + 1) { j++; }
+        parts.push(arr[st] === arr[j] ? String(arr[st]) : arr[st] + '–' + arr[j]);
+        j++;
+      }
+      out.push({ first: arr[0], text: parts.join(', ') + ' ' + MONTHS[m].substr(0, 3) + ' — ' + names[k] });
+    }
+    out.sort(function (p, q) { return p.first - q.first; });
+    return out;
+  }
+  function nextHoliday(d) {
+    var i, t, nm, left;
+    for (i = 1; i <= 400; i++) {
+      t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+      nm = holName(t.getFullYear(), t.getMonth(), t.getDate());
+      if (nm) {
+        if (nm === 'Новогодние каникулы' && t.getMonth() === 0 && t.getDate() !== 1) { continue; }
+        return { name: nm, day: t.getDate(), mon: t.getMonth(), left: i };
+      }
+    }
+    return null;
+  }
   var calDay = -1;
   function buildCalendar(d) {
-    var y = d.getFullYear(), m = d.getMonth(), cal = $('cal'), i, n, el, off, dim, wk;
+    var y = d.getFullYear(), m = d.getMonth(), cal = $('cal'), i, n, el, off, dim, wk, rows, ch, hs, txt = '', nx, hn, k;
     cal.innerHTML = '';
     off = (new Date(y, m, 1).getDay() + 6) % 7;
     dim = new Date(y, m + 1, 0).getDate();
+    rows = Math.ceil((off + dim) / 7);
+    ch = rows > 5 ? 33 : 38;
     setText($('calTitle'), MONTHS_NOM[m] + ' ' + y);
-    for (i = 0; i < 42; i++) {
+    for (i = 0; i < rows * 7; i++) {
       n = i - off + 1;
       wk = (i % 7) >= 5;
       el = document.createElement('div');
-      el.style.cssText = 'width:14.2857%;height:38px;line-height:38px;text-align:center;font-size:21px;font-weight:600;border-radius:4px;';
+      el.style.cssText = 'width:14.2857%;height:' + ch + 'px;line-height:' + (ch - 2) + 'px;text-align:center;font-size:21px;font-weight:600;border-radius:4px;border:1px solid transparent;';
       if (n >= 1 && n <= dim) {
         el.textContent = String(n);
+        hn = holName(y, m, n);
         if (n === d.getDate()) { el.style.background = '#D4AF37'; el.style.color = '#1A1305'; }
+        else if (hn) { el.style.color = '#D4AF37'; el.style.borderColor = 'rgba(212,175,55,.7)'; el.style.background = 'rgba(212,175,55,.12)'; }
         else { el.style.color = wk ? '#E3A27C' : '#F5EFE0'; }
       }
       cal.appendChild(el);
     }
+    hs = monthHolidays(y, m);
+    if (hs.length) {
+      for (k = 0; k < hs.length; k++) { txt += (k ? '<br>' : '') + hs[k].text; }
+    } else {
+      nx = nextHoliday(d);
+      if (nx) { txt = 'Ближайший: ' + nx.day + ' ' + MONTHS[nx.mon].substr(0, 3) + ' — ' + nx.name + ' (через ' + nx.left + ' дн.)'; }
+    }
+    $('calHol').innerHTML = txt;
     calDay = d.getDate() + m * 100 + y * 10000;
   }
 
   /* ---------- таймер ---------- */
-  var tSet = 600, tRem = 600000, tEnd = 0, tDone = false, tBeeps = 0, tBeepAt = 0;
+  var tSet = 0, tRem = 0, tEnd = 0, tDone = false, tBeeps = 0, tBeepAt = 0;
   var CIRC = 641;
   function buildPresets() {
-    var box = $('presets'), vals = [1, 3, 5, 10, 15, 30], r, i, row, btn;
+    var box = $('presets'), vals = [1, 5, 10], i, btn, row = document.createElement('div');
     box.innerHTML = '';
-    for (r = 0; r < 2; r++) {
-      row = document.createElement('div');
-      row.className = 'fx';
-      if (r === 1) { row.style.marginTop = '8px'; }
-      for (i = 0; i < 3; i++) {
-        btn = document.createElement('button');
-        btn.className = 'b f1';
-        btn.setAttribute('data-min', String(vals[r * 3 + i]));
-        btn.style.cssText = 'height:48px;font-size:19px;' + (i ? 'margin-left:8px;' : '');
-        btn.textContent = vals[r * 3 + i] + ' мин';
-        btn.onclick = (function (v) { return function () { setTimer(v * 60); }; }(vals[r * 3 + i]));
-        row.appendChild(btn);
-      }
-      box.appendChild(row);
+    row.className = 'fx';
+    for (i = 0; i < 3; i++) {
+      btn = document.createElement('button');
+      btn.className = 'b f1';
+      btn.style.cssText = 'height:112px;' + (i ? 'margin-left:10px;' : '');
+      btn.innerHTML = '<div style="font-size:40px;font-weight:700;line-height:1;color:#D4AF37">+' + vals[i] + '</div><div style="font-size:16px;font-weight:600;margin-top:8px;color:#B8AC93">мин</div>';
+      btn.onclick = (function (v) { return function () { addTimer(v); }; }(vals[i]));
+      row.appendChild(btn);
     }
+    box.appendChild(row);
   }
-  function markPresets() {
-    var bs = $('presets').getElementsByTagName('button'), i, on;
-    for (i = 0; i < bs.length; i++) {
-      on = (parseInt(bs[i].getAttribute('data-min'), 10) * 60 === tSet);
-      bs[i].style.background = on ? '#D4AF37' : '#1D1812';
-      bs[i].style.color = on ? '#1A1305' : '#F5EFE0';
-      bs[i].style.borderColor = on ? '#D4AF37' : 'rgba(212,175,55,.5)';
-    }
+  function markPresets() {}
+  function addTimer(min) {
+    var now = new Date().getTime(), cur;
+    if (tDone) { tDone = false; tBeeps = 0; tEnd = 0; tRem = 0; tSet = 0; }
+    cur = tEnd ? Math.max(0, tEnd - now) : tRem;
+    if (cur + min * 60000 > 99 * 60000) { return; }
+    if (tEnd) { tEnd += min * 60000; tSet += min * 60; }
+    else { tRem = cur + min * 60000; tSet = Math.ceil(tRem / 1000); }
   }
-  function setTimer(sec) {
-    if (sec < 60) { sec = 60; }
-    if (sec > 99 * 60) { sec = 99 * 60; }
-    tSet = sec; tRem = sec * 1000; tEnd = 0; tDone = false; tBeeps = 0;
-    markPresets();
-  }
-  $('mUp').onclick = function () { setTimer(tSet + 60); };
-  $('mDown').onclick = function () { setTimer(tSet - 60); };
-  $('tReset').onclick = function () { setTimer(tSet); };
+  function setTimer(sec) { tSet = sec; tRem = sec * 1000; tEnd = 0; tDone = false; tBeeps = 0; }
+  $('tReset').onclick = function () { setTimer(0); };
   $('tStart').onclick = function () {
     var now = new Date().getTime();
     if (tEnd) { tRem = Math.max(0, tEnd - now); tEnd = 0; return; }
-    if (tRem <= 0) { tRem = tSet * 1000; }
+    if (tRem <= 0) { return; }
     tEnd = now + tRem; tDone = false; tBeeps = 0;
   };
   function renderTimer(now) {
@@ -260,7 +292,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     if (tEnd && now >= tEnd) { tEnd = 0; tRem = 0; rem = 0; tDone = true; tBeeps = 0; tBeepAt = 0; }
     if (tDone && tBeeps < 12 && now >= tBeepAt) { beep(); tBeeps++; tBeepAt = now + 1000; }
     sec = Math.ceil(rem / 1000);
-    prog = Math.min(1, Math.max(0, rem / (tSet * 1000)));
+    prog = tSet > 0 ? Math.min(1, Math.max(0, rem / (tSet * 1000))) : 0;
     setText($('tTime'), p2(Math.floor(sec / 60)) + ':' + p2(sec % 60));
     ring.setAttribute('stroke-dashoffset', String(Math.round(CIRC * (1 - prog) * 10) / 10));
     ring.setAttribute('stroke', tDone ? '#F0877F' : '#D4AF37');
@@ -388,7 +420,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     setText($('wUpd'), 'обновлено ' + p2(t.getHours()) + ':' + p2(t.getMinutes()));
     setFx(kind);
   }
-  var DATA = null, DATAERR = '', VER = 'v3';
+  var DATA = null, DATAERR = '', VER = 'v5';
   function loadData(cb) {
     getJSON('data.json?t=' + new Date().getTime(), function (j) { DATA = j; cb(); }, function (e) { DATA = null; DATAERR = e || '?'; cb(); });
   }
