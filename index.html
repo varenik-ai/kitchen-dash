@@ -24,7 +24,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 .row{min-height:0}
 .t{position:relative;background:#14110E;border:1px solid rgba(212,175,55,.5);border-radius:6px;-webkit-box-shadow:inset 0 0 0 4px #14110E,inset 0 0 0 5px rgba(212,175,55,.22);box-shadow:inset 0 0 0 4px #14110E,inset 0 0 0 5px rgba(212,175,55,.22);overflow:hidden;margin-left:12px}
 .t:first-child{margin-left:0}
-.lbl{font-size:14px;font-weight:600;letter-spacing:.1em;color:#B8AC93;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.lbl{font-size:16px;font-weight:600;letter-spacing:.1em;color:#B8AC93;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 .lbl:before{content:"";width:7px;height:7px;background:#D4AF37;-webkit-transform:rotate(45deg);transform:rotate(45deg);margin-right:10px;display:block}
 .z{position:relative;z-index:1}
 .b{border:1px solid rgba(212,175,55,.5);background:#1D1812;color:#F5EFE0;border-radius:6px;font-family:inherit;font-weight:700;padding:0;cursor:pointer}
@@ -63,11 +63,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 
     <div class="t fx col jb" style="-webkit-flex:528 1 0px;flex:528 1 0px;padding:14px 24px;min-width:0">
       <div id="fx" style="position:absolute;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none"></div>
-      <div class="z fx jb ac"><span class="lbl">ПОГОДА · МОСКВА</span><span id="wUpd" class="muted" style="font-size:12px;font-weight:500"></span></div>
+      <div class="z fx jb ac"><span class="lbl">ПОГОДА · МОСКВА</span><span id="wUpd" class="muted" style="font-size:14px;font-weight:500"></span></div>
       <div class="z fx ac">
         <div id="wIcon" style="width:52px;height:52px;-webkit-flex:none;flex:none"></div>
         <div id="wTemp" class="big" style="font-size:58px;margin-left:14px">--</div>
-        <div id="wText" style="font-size:16px;font-weight:500;color:#D9CDB0;line-height:1.4;margin-left:14px">загрузка…</div>
+        <div id="wText" style="font-size:20px;font-weight:500;color:#D9CDB0;line-height:1.4;margin-left:14px">загрузка…</div>
       </div>
       <div id="wDays" class="z fx"></div>
     </div>
@@ -100,9 +100,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
       </div>
     </div>
 
-    <div class="t fx col jb" style="-webkit-flex:388 1 0px;flex:388 1 0px;padding:16px 18px;min-width:0">
+    <div class="t fx col" style="-webkit-flex:388 1 0px;flex:388 1 0px;padding:16px 18px;min-width:0">
       <div id="calTitle" class="lbl">&nbsp;</div>
-      <div class="fx" style="font-size:13px;font-weight:600;text-align:center">
+      <div class="fx" style="font-size:15px;font-weight:600;text-align:center;margin-top:12px;margin-bottom:6px">
         <span class="f1 muted">Пн</span><span class="f1 muted">Вт</span><span class="f1 muted">Ср</span><span class="f1 muted">Чт</span><span class="f1 muted">Пт</span><span class="f1" style="color:#E3A27C">Сб</span><span class="f1" style="color:#E3A27C">Вс</span>
       </div>
       <div id="cal" class="fx wrap"></div>
@@ -111,30 +111,30 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 
   <!-- РЯД 3 -->
   <div class="row fx" style="-webkit-flex:19 1 0px;flex:19 1 0px;margin-top:12px">
-    <div class="t fx col jb" style="-webkit-flex:300 1 0px;flex:300 1 0px;padding:14px 20px;min-width:0">
-      <div class="lbl">СЕКУНДОМЕР</div>
-      <div id="swTime" class="big" style="font-size:46px">00:00.0</div>
+    <div class="t fx col jb" style="-webkit-flex:300 1 0px;flex:300 1 0px;padding:14px 18px;min-width:0">
+      <div class="fx ac" style="height:40px"><span class="lbl">СЕКУНДОМЕР</span></div>
+      <div id="swTime" class="big" style="font-size:54px;height:58px;line-height:58px;text-align:center">00:00.0</div>
       <div class="fx">
-        <button id="swStart" class="b gold f1" style="height:54px;font-size:19px">СТАРТ</button>
-        <button id="swReset" class="b" style="width:54px;height:54px;margin-left:8px" aria-label="Сброс"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        <button id="swStart" class="b gold f1" style="height:50px;font-size:21px">СТАРТ</button>
+        <button id="swReset" class="b" style="width:50px;height:50px;margin-left:8px" aria-label="Сброс"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
       </div>
     </div>
 
-    <div class="t fx col jb" style="-webkit-flex:220 1 0px;flex:220 1 0px;padding:12px 18px;min-width:0">
-      <div class="fx jb ac"><span class="lbl">СЧЁТЧИК</span><button id="cReset" class="b" style="width:44px;height:44px;" aria-label="Обнулить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
-      <div id="cnt" class="big" style="font-size:52px;text-align:center">0</div>
+    <div class="t fx col jb" style="-webkit-flex:220 1 0px;flex:220 1 0px;padding:14px 18px;min-width:0">
+      <div class="fx jb ac" style="height:40px"><span class="lbl">СЧЁТЧИК</span><button id="cReset" class="b" style="width:44px;height:44px;" aria-label="Обнулить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+      <div id="cnt" class="big" style="font-size:54px;height:58px;line-height:58px;text-align:center">0</div>
       <div class="fx">
-        <button id="cDown" class="b f1" style="height:50px;font-size:28px;font-weight:600" aria-label="Минус">−</button>
-        <button id="cUp" class="b gold f1" style="height:50px;font-size:28px;margin-left:8px" aria-label="Плюс">+</button>
+        <button id="cDown" class="b f1" style="height:50px;font-size:30px;font-weight:600" aria-label="Минус">−</button>
+        <button id="cUp" class="b gold f1" style="height:50px;font-size:30px;margin-left:8px" aria-label="Плюс">+</button>
       </div>
     </div>
 
     <div class="t fx col jb" style="-webkit-flex:456 1 0px;flex:456 1 0px;padding:12px 20px;min-width:0">
-      <div class="fx jb ac"><span class="lbl">КУРСЫ ЦБ РФ, ₽ · 30 ДНЕЙ</span><span id="rDate" class="muted" style="font-size:12px;font-weight:500"></span></div>
+      <div class="fx jb ac"><span class="lbl">КУРСЫ ЦБ РФ, ₽ · 30 ДНЕЙ</span><span id="rDate" class="muted" style="font-size:14px;font-weight:500"></span></div>
       <div id="rNone" class="muted" style="display:none;text-align:center;font-size:18px;padding:24px 0">нет данных — проверьте интернет</div>
       <div id="rRow" class="fx">
         <div class="f1" id="rEUR"></div>
-        <div class="f1" id="rUSD" style="margin-left:16px"></div>
+        <div class="f1" id="rUSD" style="margin-left:30px"></div>
       </div>
     </div>
   </div>
@@ -198,7 +198,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
       n = i - off + 1;
       wk = (i % 7) >= 5;
       el = document.createElement('div');
-      el.style.cssText = 'width:14.2857%;height:34px;line-height:34px;text-align:center;font-size:17px;font-weight:600;border-radius:4px;';
+      el.style.cssText = 'width:14.2857%;height:38px;line-height:38px;text-align:center;font-size:21px;font-weight:600;border-radius:4px;';
       if (n >= 1 && n <= dim) {
         el.textContent = String(n);
         if (n === d.getDate()) { el.style.background = '#D4AF37'; el.style.color = '#1A1305'; }
@@ -223,7 +223,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
         btn = document.createElement('button');
         btn.className = 'b f1';
         btn.setAttribute('data-min', String(vals[r * 3 + i]));
-        btn.style.cssText = 'height:48px;font-size:16px;' + (i ? 'margin-left:8px;' : '');
+        btn.style.cssText = 'height:48px;font-size:19px;' + (i ? 'margin-left:8px;' : '');
         btn.textContent = vals[r * 3 + i] + ' мин';
         btn.onclick = (function (v) { return function () { setTimer(v * 60); }; }(vals[r * 3 + i]));
         row.appendChild(btn);
@@ -381,17 +381,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     for (i = 1; i <= 6 && i < d.time.length; i++) {
       parts = d.time[i].split('-');
       dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-      html += '<div class="sub f1" style="padding:5px 0;' + (i > 1 ? 'margin-left:8px' : '') + '"><div class="muted" style="font-size:12px;font-weight:500">' + DAYS_SHORT[dt.getDay()] + '</div><div style="font-size:18px;font-weight:700">' + fmtT(d.temperature_2m_max[i]) + '</div><div class="muted" style="font-size:13px;font-weight:500">' + fmtT(d.temperature_2m_min[i]) + '</div></div>';
+      html += '<div class="sub f1" style="padding:4px 0;' + (i > 1 ? 'margin-left:8px' : '') + '"><div class="muted" style="font-size:14px;font-weight:500">' + DAYS_SHORT[dt.getDay()] + '</div><div style="font-size:23px;font-weight:700">' + fmtT(d.temperature_2m_max[i]) + '</div><div class="muted" style="font-size:16px;font-weight:500">' + fmtT(d.temperature_2m_min[i]) + '</div></div>';
     }
     $('wDays').innerHTML = html;
     t = new Date();
     setText($('wUpd'), 'обновлено ' + p2(t.getHours()) + ':' + p2(t.getMinutes()));
     setFx(kind);
   }
+  var DATA = null;
+  function loadData(cb) {
+    getJSON('data.json?t=' + new Date().getTime(), function (j) { DATA = j; cb(); }, function () { DATA = null; cb(); });
+  }
   function loadWeather() {
-    getJSON('https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMoscow&forecast_days=7',
-      function (j) { try { renderWeather(j); } catch (e) { setText($('wText'), 'нет данных'); } },
-      function () { if ($('wTemp').textContent === '--') { setText($('wText'), 'нет данных'); } });
+    var done = false;
+    function direct() {
+      getJSON('https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMoscow&forecast_days=7',
+        function (j) { try { renderWeather(j); } catch (e) { setText($('wText'), 'нет данных'); } },
+        function () { if ($('wTemp').textContent === '--') { setText($('wText'), 'нет данных'); } });
+    }
+    loadData(function () {
+      loadRates();
+      if (DATA && DATA.weather && DATA.weather.current) { try { renderWeather(DATA.weather); return; } catch (e) {} }
+      direct();
+    });
   }
 
   /* ---------- курсы ЦБ: EUR и USD, 21 день ---------- */
@@ -408,8 +420,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     dd = arr[n - 1] - arr[n - 2];
     pc = dd / arr[n - 2] * 100;
     sg = dd >= 0 ? '+' : '−';
-    box.innerHTML = '<div class="fx jb bl"><span class="muted" style="font-size:16px;font-weight:700">' + code + '</span><span class="big" style="font-size:28px">' + fmt2(arr[n - 1]) + '</span></div>' +
-      '<div style="text-align:right;font-size:13px;font-weight:600;margin:3px 0;color:' + (dd >= 0 ? '#8FD3A8' : '#F0877F') + '">' + (dd >= 0 ? '▲ ' : '▼ ') + sg + fmt2(Math.abs(dd)) + ' (' + sg + fmt2(Math.abs(pc)) + '%)</div>';
+    box.innerHTML = '<div class="fx jb bl"><span class="muted" style="font-size:20px;font-weight:700">' + code + '</span><span class="big" style="font-size:36px">' + fmt2(arr[n - 1]) + '</span></div>' +
+      '<div style="text-align:right;font-size:16px;font-weight:600;margin:3px 0;color:' + (dd >= 0 ? '#8FD3A8' : '#F0877F') + '">' + (dd >= 0 ? '▲ ' : '▼ ') + sg + fmt2(Math.abs(dd)) + ' (' + sg + fmt2(Math.abs(pc)) + '%)</div>';
     svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('width', '100%'); svg.setAttribute('height', '58'); svg.setAttribute('viewBox', '0 0 200 58');
     svg.appendChild(svgEl('polyline', { points: pts.join(' '), fill: 'none', stroke: '#D4AF37', 'stroke-width': '2.5', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
@@ -422,6 +434,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
     if (r.date) { setText($('rDate'), 'на ' + r.date); }
   }
   function loadRates() {
+    if (DATA && DATA.rates && DATA.rates.eur && DATA.rates.eur.length > 5) {
+      $('rRow').style.display = ''; $('rNone').style.display = 'none';
+      showRates(DATA.rates);
+      return;
+    }
+    loadRatesDirect();
+  }
+  function loadRatesDirect() {
     var cached = null, now = new Date().getTime();
     try { cached = JSON.parse(localStorage.getItem('kitchenRates') || 'null'); } catch (e) { cached = null; }
     if (cached && cached.eur && cached.eur.length > 5) { showRates(cached); }
@@ -452,10 +472,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
   markPresets();
   tick();
   setInterval(tick, 200);
-  loadWeather();
-  setInterval(loadWeather, 30 * 60 * 1000);
-  loadRates();
-  setInterval(loadRates, 3 * 3600 * 1000);
+  function refresh() { loadWeather(); }
+  refresh();
+  setInterval(refresh, 30 * 60 * 1000);
   if ($('rEUR').innerHTML === '') {
     $('rEUR').innerHTML = '<span class="muted" style="font-size:14px">загрузка курсов…</span>';
   }
