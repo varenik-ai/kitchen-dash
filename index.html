@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кухня</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Кухня">
+<meta name="format-detection" content="telephone=no">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#0A0908;overflow:hidden}
+*{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;color:#F5EFE0;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";-webkit-text-size-adjust:100%}
+.fx{display:-webkit-flex;display:flex}
+.col{-webkit-flex-direction:column;flex-direction:column}
+.wrap{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.jb{-webkit-justify-content:space-between;justify-content:space-between}
+.jc{-webkit-justify-content:center;justify-content:center}
+.ac{-webkit-align-items:center;align-items:center}
+.bl{-webkit-align-items:baseline;align-items:baseline}
+.f1{-webkit-flex:1 1 0px;flex:1 1 0px;min-width:0}
+#app{position:absolute;left:0;top:0;right:0;bottom:0;padding:12px}
+.row{min-height:0}
+.t{position:relative;background:#14110E;border:1px solid rgba(212,175,55,.5);border-radius:6px;-webkit-box-shadow:inset 0 0 0 4px #14110E,inset 0 0 0 5px rgba(212,175,55,.22);box-shadow:inset 0 0 0 4px #14110E,inset 0 0 0 5px rgba(212,175,55,.22);overflow:hidden;margin-left:12px}
+.t:first-child{margin-left:0}
+.lbl{font-size:14px;font-weight:600;letter-spacing:.1em;color:#B8AC93;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.lbl:before{content:"";width:7px;height:7px;background:#D4AF37;-webkit-transform:rotate(45deg);transform:rotate(45deg);margin-right:10px;display:block}
+.z{position:relative;z-index:1}
+.b{border:1px solid rgba(212,175,55,.5);background:#1D1812;color:#F5EFE0;border-radius:6px;font-family:inherit;font-weight:700;padding:0;cursor:pointer}
+.b:active{opacity:.6}
+.gold{background:#D4AF37;border-color:#D4AF37;color:#1A1305;letter-spacing:.1em}
+.sub{background:#1D1812;border:1px solid rgba(212,175,55,.22);border-radius:4px;text-align:center}
+.muted{color:#B8AC93}
+.big{font-weight:700;line-height:1;color:#F5EFE0;letter-spacing:-.02em}
+.flake{position:absolute;top:0;border-radius:50%;background:#F5EFE0;-webkit-animation:snowfall linear infinite;animation:snowfall linear infinite}
+.drop{position:absolute;top:0;width:2px;height:14px;border-radius:1px;background:rgba(245,239,224,.3);-webkit-animation:rainfall linear infinite;animation:rainfall linear infinite}
+.cloud{position:absolute;-webkit-animation:drift linear infinite;animation:drift linear infinite}
+@-webkit-keyframes snowfall{0%{-webkit-transform:translate3d(0,-10px,0);opacity:0}12%{opacity:1}100%{-webkit-transform:translate3d(22px,210px,0);opacity:0}}
+@keyframes snowfall{0%{transform:translate3d(0,-10px,0);opacity:0}12%{opacity:1}100%{transform:translate3d(22px,210px,0);opacity:0}}
+@-webkit-keyframes rainfall{0%{-webkit-transform:translate3d(0,-20px,0);opacity:0}10%{opacity:1}100%{-webkit-transform:translate3d(-12px,210px,0);opacity:0}}
+@keyframes rainfall{0%{transform:translate3d(0,-20px,0);opacity:0}10%{opacity:1}100%{transform:translate3d(-12px,210px,0);opacity:0}}
+@-webkit-keyframes drift{from{-webkit-transform:translate3d(-180px,0,0)}to{-webkit-transform:translate3d(700px,0,0)}}
+@keyframes drift{from{transform:translate3d(-180px,0,0)}to{transform:translate3d(700px,0,0)}}
+@-webkit-keyframes blink{0%,100%{background:#14110E}50%{background:#2A1512}}
+@keyframes blink{0%,100%{background:#14110E}50%{background:#2A1512}}
+.alarm{border-color:#F0877F;-webkit-animation:blink 1s step-end infinite;animation:blink 1s step-end infinite}
+#rot{display:none;position:absolute;left:0;top:0;right:0;bottom:0;z-index:99;background:#0A0908;color:#D4AF37;font-size:28px;font-weight:700;text-align:center}
+@media (orientation:portrait){#rot{display:-webkit-flex;display:flex}}
+</style>
+</head>
+<body ontouchstart="">
+<div id="rot" class="fx ac jc">Поверните планшет горизонтально</div>
+
+<div id="app" class="fx col">
+
+  <!-- РЯД 1 -->
+  <div class="row fx" style="-webkit-flex:19 1 0px;flex:19 1 0px">
+    <div class="t fx col jc" style="-webkit-flex:460 1 0px;flex:460 1 0px;padding:12px 28px;min-width:0">
+      <div class="fx bl"><span id="hm" class="big" style="font-size:100px">--:--</span><span id="sec" style="font-size:32px;font-weight:600;color:#D4AF37;margin-left:12px">--</span></div>
+      <div id="date" style="margin-top:8px;font-size:22px;font-weight:600;color:#D9CDB0">&nbsp;</div>
+    </div>
+
+    <div class="t fx col jb" style="-webkit-flex:528 1 0px;flex:528 1 0px;padding:14px 24px;min-width:0">
+      <div id="fx" style="position:absolute;left:0;top:0;right:0;bottom:0;z-index:0;pointer-events:none"></div>
+      <div class="z fx jb ac"><span class="lbl">ПОГОДА · МОСКВА</span><span id="wUpd" class="muted" style="font-size:12px;font-weight:500"></span></div>
+      <div class="z fx ac">
+        <div id="wIcon" style="width:52px;height:52px;-webkit-flex:none;flex:none"></div>
+        <div id="wTemp" class="big" style="font-size:58px;margin-left:14px">--</div>
+        <div id="wText" style="font-size:16px;font-weight:500;color:#D9CDB0;line-height:1.4;margin-left:14px">загрузка…</div>
+      </div>
+      <div id="wDays" class="z fx"></div>
+    </div>
+  </div>
+
+  <!-- РЯД 2 -->
+  <div class="row fx" style="-webkit-flex:34 1 0px;flex:34 1 0px;margin-top:12px">
+    <div id="timerTile" class="t fx col" style="-webkit-flex:600 1 0px;flex:600 1 0px;padding:16px 20px;min-width:0">
+      <div class="fx ac"><span class="lbl">ТАЙМЕР</span><span id="tDone" style="display:none;margin-left:auto;color:#F0877F;font-weight:700;letter-spacing:.08em;font-size:14px">ВРЕМЯ ВЫШЛО</span></div>
+      <div class="fx ac f1" style="margin-top:6px">
+        <div style="position:relative;width:236px;height:236px;-webkit-flex:none;flex:none">
+          <svg width="236" height="236" viewBox="0 0 236 236" fill="none" style="position:absolute;left:0;top:0">
+            <circle cx="118" cy="118" r="102" stroke="rgba(212,175,55,.18)" stroke-width="8"></circle>
+            <circle id="ring" cx="118" cy="118" r="102" stroke="#D4AF37" stroke-width="8" stroke-linecap="round" stroke-dasharray="641" stroke-dashoffset="0" transform="rotate(-90 118 118)"></circle>
+          </svg>
+          <div id="tTime" class="big fx ac jc" style="position:absolute;left:0;top:0;width:236px;height:236px;font-size:54px">10:00</div>
+        </div>
+        <div class="f1 fx col jb" style="height:236px;margin-left:22px">
+          <div class="fx ac">
+            <button id="mDown" class="b" style="width:56px;height:56px;font-size:28px">−</button>
+            <span class="f1 muted" style="text-align:center;font-size:15px;font-weight:600;letter-spacing:.12em">МИНУТЫ</span>
+            <button id="mUp" class="b" style="width:56px;height:56px;font-size:28px">+</button>
+          </div>
+          <div id="presets"></div>
+          <div class="fx">
+            <button id="tStart" class="b gold f1" style="height:62px;font-size:20px">СТАРТ</button>
+            <button id="tReset" class="b" style="width:62px;height:62px;margin-left:8px" aria-label="Сброс"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="t fx col jb" style="-webkit-flex:388 1 0px;flex:388 1 0px;padding:16px 18px;min-width:0">
+      <div id="calTitle" class="lbl">&nbsp;</div>
+      <div class="fx" style="font-size:13px;font-weight:600;text-align:center">
+        <span class="f1 muted">Пн</span><span class="f1 muted">Вт</span><span class="f1 muted">Ср</span><span class="f1 muted">Чт</span><span class="f1 muted">Пт</span><span class="f1" style="color:#E3A27C">Сб</span><span class="f1" style="color:#E3A27C">Вс</span>
+      </div>
+      <div id="cal" class="fx wrap"></div>
+    </div>
+  </div>
+
+  <!-- РЯД 3 -->
+  <div class="row fx" style="-webkit-flex:19 1 0px;flex:19 1 0px;margin-top:12px">
+    <div class="t fx col jb" style="-webkit-flex:300 1 0px;flex:300 1 0px;padding:14px 20px;min-width:0">
+      <div class="lbl">СЕКУНДОМЕР</div>
+      <div id="swTime" class="big" style="font-size:46px">00:00.0</div>
+      <div class="fx">
+        <button id="swStart" class="b gold f1" style="height:54px;font-size:19px">СТАРТ</button>
+        <button id="swReset" class="b" style="width:54px;height:54px;margin-left:8px" aria-label="Сброс"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      </div>
+    </div>
+
+    <div class="t fx col jb" style="-webkit-flex:220 1 0px;flex:220 1 0px;padding:12px 18px;min-width:0">
+      <div class="fx jb ac"><span class="lbl">СЧЁТЧИК</span><button id="cReset" class="b" style="width:44px;height:44px;" aria-label="Обнулить"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5EFE0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+      <div id="cnt" class="big" style="font-size:52px;text-align:center">0</div>
+      <div class="fx">
+        <button id="cDown" class="b f1" style="height:50px;font-size:28px;font-weight:600" aria-label="Минус">−</button>
+        <button id="cUp" class="b gold f1" style="height:50px;font-size:28px;margin-left:8px" aria-label="Плюс">+</button>
+      </div>
+    </div>
+
+    <div class="t fx col jb" style="-webkit-flex:456 1 0px;flex:456 1 0px;padding:12px 20px;min-width:0">
+      <div class="fx jb ac"><span class="lbl">КУРСЫ ЦБ РФ, ₽ · 30 ДНЕЙ</span><span id="rDate" class="muted" style="font-size:12px;font-weight:500"></span></div>
+      <div id="rNone" class="muted" style="display:none;text-align:center;font-size:18px;padding:24px 0">нет данных — проверьте интернет</div>
+      <div id="rRow" class="fx">
+        <div class="f1" id="rEUR"></div>
+        <div class="f1" id="rUSD" style="margin-left:16px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(id) { return document.getElementById(id); }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function setText(el, v) { if (el.textContent !== v) { el.textContent = v; } }
+  function svgEl(name, attrs) {
+    var e = document.createElementNS(NS, name), k;
+    for (k in attrs) { if (attrs.hasOwnProperty(k)) { e.setAttribute(k, attrs[k]); } }
+    return e;
+  }
+  document.addEventListener('touchmove', function (e) { e.preventDefault(); }, false);
+
+  var DAYS = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+  var DAYS_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  var MONTHS_NOM = ['ЯНВАРЬ', 'ФЕВРАЛЬ', 'МАРТ', 'АПРЕЛЬ', 'МАЙ', 'ИЮНЬ', 'ИЮЛЬ', 'АВГУСТ', 'СЕНТЯБРЬ', 'ОКТЯБРЬ', 'НОЯБРЬ', 'ДЕКАБРЬ'];
+
+  /* ---------- звук ---------- */
+  var actx = null;
+  function unlockAudio() {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) { return; }
+      if (!actx) { actx = new C(); }
+      var b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+      s.buffer = b; s.connect(actx.destination);
+      if (s.start) { s.start(0); } else { s.noteOn(0); }
+    } catch (e) {}
+  }
+  document.addEventListener('touchstart', unlockAudio, false);
+  document.addEventListener('click', unlockAudio, false);
+  function beep() {
+    try {
+      if (!actx) { return; }
+      var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+      o.type = 'sine'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+      o.connect(g); g.connect(actx.destination);
+      if (o.start) { o.start(t); o.stop(t + 0.45); } else { o.noteOn(t); o.noteOff(t + 0.45); }
+    } catch (e) {}
+  }
+
+  /* ---------- часы и календарь ---------- */
+  var calDay = -1;
+  function buildCalendar(d) {
+    var y = d.getFullYear(), m = d.getMonth(), cal = $('cal'), i, n, el, off, dim, wk;
+    cal.innerHTML = '';
+    off = (new Date(y, m, 1).getDay() + 6) % 7;
+    dim = new Date(y, m + 1, 0).getDate();
+    setText($('calTitle'), MONTHS_NOM[m] + ' ' + y);
+    for (i = 0; i < 42; i++) {
+      n = i - off + 1;
+      wk = (i % 7) >= 5;
+      el = document.createElement('div');
+      el.style.cssText = 'width:14.2857%;height:34px;line-height:34px;text-align:center;font-size:17px;font-weight:600;border-radius:4px;';
+      if (n >= 1 && n <= dim) {
+        el.textContent = String(n);
+        if (n === d.getDate()) { el.style.background = '#D4AF37'; el.style.color = '#1A1305'; }
+        else { el.style.color = wk ? '#E3A27C' : '#F5EFE0'; }
+      }
+      cal.appendChild(el);
+    }
+    calDay = d.getDate() + m * 100 + y * 10000;
+  }
+
+  /* ---------- таймер ---------- */
+  var tSet = 600, tRem = 600000, tEnd = 0, tDone = false, tBeeps = 0, tBeepAt = 0;
+  var CIRC = 641;
+  function buildPresets() {
+    var box = $('presets'), vals = [1, 3, 5, 10, 15, 30], r, i, row, btn;
+    box.innerHTML = '';
+    for (r = 0; r < 2; r++) {
+      row = document.createElement('div');
+      row.className = 'fx';
+      if (r === 1) { row.style.marginTop = '8px'; }
+      for (i = 0; i < 3; i++) {
+        btn = document.createElement('button');
+        btn.className = 'b f1';
+        btn.setAttribute('data-min', String(vals[r * 3 + i]));
+        btn.style.cssText = 'height:48px;font-size:16px;' + (i ? 'margin-left:8px;' : '');
+        btn.textContent = vals[r * 3 + i] + ' мин';
+        btn.onclick = (function (v) { return function () { setTimer(v * 60); }; }(vals[r * 3 + i]));
+        row.appendChild(btn);
+      }
+      box.appendChild(row);
+    }
+  }
+  function markPresets() {
+    var bs = $('presets').getElementsByTagName('button'), i, on;
+    for (i = 0; i < bs.length; i++) {
+      on = (parseInt(bs[i].getAttribute('data-min'), 10) * 60 === tSet);
+      bs[i].style.background = on ? '#D4AF37' : '#1D1812';
+      bs[i].style.color = on ? '#1A1305' : '#F5EFE0';
+      bs[i].style.borderColor = on ? '#D4AF37' : 'rgba(212,175,55,.5)';
+    }
+  }
+  function setTimer(sec) {
+    if (sec < 60) { sec = 60; }
+    if (sec > 99 * 60) { sec = 99 * 60; }
+    tSet = sec; tRem = sec * 1000; tEnd = 0; tDone = false; tBeeps = 0;
+    markPresets();
+  }
+  $('mUp').onclick = function () { setTimer(tSet + 60); };
+  $('mDown').onclick = function () { setTimer(tSet - 60); };
+  $('tReset').onclick = function () { setTimer(tSet); };
+  $('tStart').onclick = function () {
+    var now = new Date().getTime();
+    if (tEnd) { tRem = Math.max(0, tEnd - now); tEnd = 0; return; }
+    if (tRem <= 0) { tRem = tSet * 1000; }
+    tEnd = now + tRem; tDone = false; tBeeps = 0;
+  };
+  function renderTimer(now) {
+    var rem = tEnd ? Math.max(0, tEnd - now) : tRem, sec, prog, ring = $('ring'), tile = $('timerTile');
+    if (tEnd && now >= tEnd) { tEnd = 0; tRem = 0; rem = 0; tDone = true; tBeeps = 0; tBeepAt = 0; }
+    if (tDone && tBeeps < 12 && now >= tBeepAt) { beep(); tBeeps++; tBeepAt = now + 1000; }
+    sec = Math.ceil(rem / 1000);
+    prog = Math.min(1, Math.max(0, rem / (tSet * 1000)));
+    setText($('tTime'), p2(Math.floor(sec / 60)) + ':' + p2(sec % 60));
+    ring.setAttribute('stroke-dashoffset', String(Math.round(CIRC * (1 - prog) * 10) / 10));
+    ring.setAttribute('stroke', tDone ? '#F0877F' : '#D4AF37');
+    $('tTime').style.color = tDone ? '#F0877F' : '#F5EFE0';
+    $('tDone').style.display = tDone ? 'block' : 'none';
+    setText($('tStart'), tEnd ? 'ПАУЗА' : 'СТАРТ');
+    if (tDone) { if (tile.className.indexOf('alarm') < 0) { tile.className += ' alarm'; } }
+    else { tile.className = tile.className.replace(' alarm', ''); }
+  }
+
+  /* ---------- секундомер и счётчик ---------- */
+  var swBase = 0, swStart = 0, cnt = 0;
+  $('swStart').onclick = function () {
+    var n = new Date().getTime();
+    if (swStart) { swBase += n - swStart; swStart = 0; } else { swStart = n; }
+  };
+  $('swReset').onclick = function () { swBase = 0; swStart = 0; };
+  $('cUp').onclick = function () { cnt++; setText($('cnt'), String(cnt)); };
+  $('cDown').onclick = function () { if (cnt > 0) { cnt--; } setText($('cnt'), String(cnt)); };
+  $('cReset').onclick = function () { cnt = 0; setText($('cnt'), '0'); };
+
+  function tick() {
+    var now = new Date().getTime(), d = new Date(now), sw, ss;
+    setText($('hm'), p2(d.getHours()) + ':' + p2(d.getMinutes()));
+    setText($('sec'), p2(d.getSeconds()));
+    setText($('date'), DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()]);
+    if (calDay !== d.getDate() + d.getMonth() * 100 + d.getFullYear() * 10000) { buildCalendar(d); }
+    renderTimer(now);
+    sw = swBase + (swStart ? now - swStart : 0);
+    ss = Math.floor(sw / 1000);
+    setText($('swTime'), p2(Math.floor(ss / 60)) + ':' + p2(ss % 60) + '.' + (Math.floor(sw / 100) % 10));
+    setText($('swStart'), swStart ? 'СТОП' : 'СТАРТ');
+  }
+
+  /* ---------- сеть ---------- */
+  function getJSON(url, ok, fail) {
+    var x = new XMLHttpRequest();
+    x.open('GET', url, true);
+    x.timeout = 15000;
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) { return; }
+      if (x.status === 200) {
+        try { ok(JSON.parse(x.responseText)); } catch (e) { fail(); }
+      } else { fail(); }
+    };
+    x.ontimeout = fail;
+    x.send();
+  }
+
+  /* ---------- погода (Open-Meteo, Москва) ---------- */
+  var ICONS = {
+    clear: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.4-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1-.5 7z"/>',
+    rain: '<path d="M7 15a4 4 0 0 1-.4-8A6 6 0 0 1 18 8a3.5 3.5 0 0 1-.5 7z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+    snow: '<path d="M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7"/>',
+    fog: '<path d="M4 8h16M3 12h18M5 16h14M8 20h8"/>',
+    storm: '<path d="M7 15a4 4 0 0 1-.4-8A6 6 0 0 1 18 8a3.5 3.5 0 0 1-.5 7z"/><path d="M12 14l-2 4h3l-2 4"/>'
+  };
+  var CODES = { 0: 'Ясно', 1: 'Преимущественно ясно', 2: 'Переменная облачность', 3: 'Пасмурно', 45: 'Туман', 48: 'Туман',
+    51: 'Морось', 53: 'Морось', 55: 'Сильная морось', 56: 'Ледяная морось', 57: 'Ледяная морось',
+    61: 'Небольшой дождь', 63: 'Дождь', 65: 'Сильный дождь', 66: 'Ледяной дождь', 67: 'Ледяной дождь',
+    71: 'Небольшой снег', 73: 'Снег', 75: 'Сильный снег', 77: 'Снежные зёрна',
+    80: 'Небольшие ливни', 81: 'Ливни', 82: 'Сильные ливни', 85: 'Небольшой снегопад', 86: 'Сильный снегопад',
+    95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом' };
+  function wkind(c) {
+    if (c === 0 || c === 1) { return 'clear'; }
+    if (c === 2 || c === 3) { return 'cloud'; }
+    if (c === 45 || c === 48) { return 'fog'; }
+    if (c >= 71 && c <= 77) { return 'snow'; }
+    if (c === 85 || c === 86) { return 'snow'; }
+    if (c >= 95) { return 'storm'; }
+    return 'rain';
+  }
+  function fmtT(v) {
+    var r = Math.round(v);
+    if (r === 0) { return '0°'; }
+    return (r < 0 ? '−' : '+') + Math.abs(r) + '°';
+  }
+  var fxKind = '';
+  function setFx(kind) {
+    var box = $('fx'), i, e, n, cl;
+    if (kind === fxKind) { return; }
+    fxKind = kind;
+    box.innerHTML = '';
+    if (kind === 'snow') {
+      for (i = 0; i < 18; i++) {
+        e = document.createElement('span'); e.className = 'flake';
+        n = 3 + (i % 3) * 1.5;
+        e.style.cssText = 'left:' + ((i * 37 + 11) % 97) + '%;width:' + n + 'px;height:' + n + 'px;opacity:.6;-webkit-animation-duration:' + (7 + (i * 5) % 6) + 's;animation-duration:' + (7 + (i * 5) % 6) + 's;-webkit-animation-delay:-' + ((i * 13) % 11) + 's;animation-delay:-' + ((i * 13) % 11) + 's';
+        box.appendChild(e);
+      }
+    }
+    if (kind === 'rain' || kind === 'storm') {
+      for (i = 0; i < 26; i++) {
+        e = document.createElement('span'); e.className = 'drop';
+        e.style.cssText = 'left:' + ((i * 29 + 7) % 97) + '%;-webkit-animation-duration:' + (0.9 + (i % 4) * 0.2) + 's;animation-duration:' + (0.9 + (i % 4) * 0.2) + 's;-webkit-animation-delay:-' + ((i * 7) % 10) / 10 + 's;animation-delay:-' + ((i * 7) % 10) / 10 + 's';
+        box.appendChild(e);
+      }
+    }
+    cl = kind === 'clear' ? 1 : 2;
+    {
+      for (i = 0; i < cl; i++) {
+        e = document.createElementNS(NS, 'svg');
+        e.setAttribute('class', 'cloud');
+        e.setAttribute('width', i ? '110' : '150'); e.setAttribute('height', i ? '110' : '150');
+        e.setAttribute('viewBox', '0 0 24 24');
+        e.style.cssText = 'top:' + (i ? 70 : 8) + 'px;-webkit-animation-duration:' + (i ? 120 : 90) + 's;animation-duration:' + (i ? 120 : 90) + 's;-webkit-animation-delay:-' + (i ? 85 : 30) + 's;animation-delay:-' + (i ? 85 : 30) + 's';
+        e.appendChild(svgEl('path', { d: 'M7 18a4 4 0 0 1-.4-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1-.5 7z', fill: 'rgba(212,175,55,.09)' }));
+        box.appendChild(e);
+      }
+    }
+  }
+  function renderWeather(j) {
+    var c = j.current, d = j.daily, code = c.weather_code, kind = wkind(code), i, html = '', dt, parts, t;
+    $('wIcon').innerHTML = '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + ICONS[kind] + '</svg>';
+    setText($('wTemp'), fmtT(c.temperature_2m));
+    $('wText').innerHTML = (CODES[code] || '—') + '<br>сегодня ' + fmtT(d.temperature_2m_max[0]) + ' / ' + fmtT(d.temperature_2m_min[0]);
+    for (i = 1; i <= 6 && i < d.time.length; i++) {
+      parts = d.time[i].split('-');
+      dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      html += '<div class="sub f1" style="padding:5px 0;' + (i > 1 ? 'margin-left:8px' : '') + '"><div class="muted" style="font-size:12px;font-weight:500">' + DAYS_SHORT[dt.getDay()] + '</div><div style="font-size:18px;font-weight:700">' + fmtT(d.temperature_2m_max[i]) + '</div><div class="muted" style="font-size:13px;font-weight:500">' + fmtT(d.temperature_2m_min[i]) + '</div></div>';
+    }
+    $('wDays').innerHTML = html;
+    t = new Date();
+    setText($('wUpd'), 'обновлено ' + p2(t.getHours()) + ':' + p2(t.getMinutes()));
+    setFx(kind);
+  }
+  function loadWeather() {
+    getJSON('https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMoscow&forecast_days=7',
+      function (j) { try { renderWeather(j); } catch (e) { setText($('wText'), 'нет данных'); } },
+      function () { if ($('wTemp').textContent === '--') { setText($('wText'), 'нет данных'); } });
+  }
+
+  /* ---------- курсы ЦБ: EUR и USD, 21 день ---------- */
+  function fmt2(v) { return v.toFixed(2).replace('.', ','); }
+  function drawRate(code, arr) {
+    var box = $('r' + code), n = arr.length, mn = Math.min.apply(null, arr), mx = Math.max.apply(null, arr), i, pts = [], x, y, dd, pc, sg, lx, ly, svg;
+    if (mx === mn) { mx = mn + 1; }
+    for (i = 0; i < n; i++) {
+      x = i * (196 / (n - 1)) + 2;
+      y = 5 + (1 - (arr[i] - mn) / (mx - mn)) * 46;
+      pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+      lx = x; ly = y;
+    }
+    dd = arr[n - 1] - arr[n - 2];
+    pc = dd / arr[n - 2] * 100;
+    sg = dd >= 0 ? '+' : '−';
+    box.innerHTML = '<div class="fx jb bl"><span class="muted" style="font-size:16px;font-weight:700">' + code + '</span><span class="big" style="font-size:28px">' + fmt2(arr[n - 1]) + '</span></div>' +
+      '<div style="text-align:right;font-size:13px;font-weight:600;margin:3px 0;color:' + (dd >= 0 ? '#8FD3A8' : '#F0877F') + '">' + (dd >= 0 ? '▲ ' : '▼ ') + sg + fmt2(Math.abs(dd)) + ' (' + sg + fmt2(Math.abs(pc)) + '%)</div>';
+    svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '100%'); svg.setAttribute('height', '58'); svg.setAttribute('viewBox', '0 0 200 58');
+    svg.appendChild(svgEl('polyline', { points: pts.join(' '), fill: 'none', stroke: '#D4AF37', 'stroke-width': '2.5', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('circle', { cx: lx.toFixed(1), cy: ly.toFixed(1), r: '4', fill: '#D4AF37' }));
+    box.appendChild(svg);
+  }
+  function showRates(r) {
+    drawRate('EUR', r.eur);
+    drawRate('USD', r.usd);
+    if (r.date) { setText($('rDate'), 'на ' + r.date); }
+  }
+  function loadRates() {
+    var cached = null, now = new Date().getTime();
+    try { cached = JSON.parse(localStorage.getItem('kitchenRates') || 'null'); } catch (e) { cached = null; }
+    if (cached && cached.eur && cached.eur.length > 5) { showRates(cached); }
+    if (cached && now - cached.ts < 3 * 3600 * 1000) { return; }
+    var eur = [], usd = [], first = null, left = 21;
+    function step(url) {
+      getJSON(url, function (j) {
+        var v = j.Valute, dt;
+        if (!first) { dt = new Date(j.Date); first = dt.getDate() + ' ' + MONTHS[dt.getMonth()].substr(0, 3); }
+        eur.unshift(v.EUR.Value); usd.unshift(v.USD.Value);
+        left--;
+        if (left > 0 && j.PreviousURL) {
+          step(j.PreviousURL.indexOf('//') === 0 ? 'https:' + j.PreviousURL : j.PreviousURL);
+        } else { finish(); }
+      }, function () { if (eur.length > 5) { finish(); } else if (!cached) { $('rRow').style.display = 'none'; $('rNone').style.display = 'block'; } });
+    }
+    function finish() {
+      var r = { ts: new Date().getTime(), eur: eur, usd: usd, date: first };
+      try { localStorage.setItem('kitchenRates', JSON.stringify(r)); } catch (e) {}
+      $('rRow').style.display = ''; $('rNone').style.display = 'none';
+      showRates(r);
+    }
+    step('https://www.cbr-xml-daily.ru/daily_json.js');
+  }
+
+  /* ---------- старт ---------- */
+  buildPresets();
+  markPresets();
+  tick();
+  setInterval(tick, 200);
+  loadWeather();
+  setInterval(loadWeather, 30 * 60 * 1000);
+  loadRates();
+  setInterval(loadRates, 3 * 3600 * 1000);
+  if ($('rEUR').innerHTML === '') {
+    $('rEUR').innerHTML = '<span class="muted" style="font-size:14px">загрузка курсов…</span>';
+  }
+}());
+</script>
+</body>
+</html>
