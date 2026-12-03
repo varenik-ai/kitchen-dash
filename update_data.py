@@ -17,8 +17,9 @@ def get(url, tries=3):
 
 def weather():
     return get('https://api.open-meteo.com/v1/forecast?latitude=55.7558&longitude=37.6173'
-               '&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min'
-               '&timezone=Europe%2FMoscow&forecast_days=7')
+               '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code'
+               '&daily=weather_code,temperature_2m_max,temperature_2m_min'
+               '&wind_speed_unit=ms&timezone=Europe%2FMoscow&forecast_days=7')
 
 def rates(points=21):
     eur, usd, first = [], [], None
